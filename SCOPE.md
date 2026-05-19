@@ -12,8 +12,26 @@ built, started, or inspected inside a disposable x86 Linux lab.
 - Basic Kubernetes and deployment manifest review when those files are present.
 - Source, config, dependency, image, and CI review for clear evidence of security
   impact.
+- Package/source provenance review, including source-package, vendor, and
+  bounded changelog/backport and build-flag context when available from the lab
+  target.
 - Runtime validation in an isolated target VM.
+- Bounded HTTP workflow replay checks in disposable labs when replay templates
+  are retained and state-changing replay is explicitly authorized.
+- Bounded protocol, UI, file-import, harness, and kernel/module replay checks
+  when a reconstructable configured adapter uses an authorized `local_process`
+  or `target_command` driver and the run policy permits the attempted action.
+- Parser/native-boundary triage for protocol parsers, desktop/file importers,
+  codec or archive handlers, generated native code, runtime extensions, and
+  driver or kernel boundaries, with debugger/tracer follow-up recorded behind
+  explicit policy.
+- Adapter-neutral action evidence for exercised HTTP, CLI, protocol, desktop,
+  file, queue, harness, tracing, or kernel/module interactions when a matching
+  lab adapter or configured adapter spec exists.
 - Network/service discovery from a controlled tooling VM.
+- Kali tooling and Metasploit planning for lab-owned services, with passive and
+  light-active commands bounded by policy and higher-risk tools recorded as
+  rejected or deferred unless explicit authorization is present.
 - Reproducible reporting with evidence paths, command output, findings,
   mitigations, and limitations.
 - Manual build/start overrides for projects that do not follow a common
@@ -28,6 +46,9 @@ built, started, or inspected inside a disposable x86 Linux lab.
 - Web applications that can run without external production dependencies.
 - Projects that need databases, queues, object storage, or identity providers,
   if disposable local substitutes or test credentials are supplied.
+- Stateful web workflows, including login, form submission, uploads, CSRF checks,
+  and role comparisons, when the run supplies local test accounts and explicitly
+  allows any state-changing probes that are needed.
 - Supply-chain and CI findings, when the evidence is visible in repository
   manifests, lockfiles, workflow files, container definitions, release scripts,
   or build logs.
@@ -80,6 +101,12 @@ adapters.
 Every run should be treated as authorized lab work only:
 
 - Use fresh disposable target VMs.
+- Record an authorization ID, authorized operator, and authorization scope
+  before execution.
+- Keep supplied target VMIDs inside the disposable lab target range and outside
+  template, tooling, or control VMIDs.
 - Keep production networks and credentials out of the target.
 - Preserve evidence without publishing private artifacts.
+- Publish only sanitized public markdown; internal reports and artifacts remain
+  the place for IPs, private paths, credentials, payloads, and command output.
 - Fail closed when authorization, scope, or environment health is unclear.
